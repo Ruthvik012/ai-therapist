@@ -30,6 +30,12 @@ cd C:\Users\ADMIN\Desktop\ai-therapist\backend
 .\venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
+Or double-click:
+
+```text
+start-backend.bat
+```
+
 Check that it is working:
 
 ```powershell
@@ -51,11 +57,27 @@ cd C:\Users\ADMIN\Desktop\ai-therapist\frontend
 & "C:\Program Files\nodejs\npm.cmd" start
 ```
 
+Or double-click:
+
+```text
+start-frontend.bat
+```
+
 Then open:
 
 ```text
 http://localhost:3000
 ```
+
+## One-Click Start
+
+You can also double-click this file from the project folder:
+
+```text
+start-project.bat
+```
+
+It opens the backend and frontend in separate windows. Keep both windows open while using the app.
 
 ## Notes
 
@@ -63,3 +85,5 @@ http://localhost:3000
 - The frontend sends chat requests to `http://localhost:8000/chat`.
 - If port `8000` is already in use, stop the other process before starting the backend.
 - If the backend starts but chat replies with `sleeping...`, check that Ollama is running and that the `mistral` model is installed.
+- If the backend window closes, run `start-backend.bat` directly. The window will stay open and show the exact error.
+- If you see `only one usage of each socket address`, the backend is already running on port `8000`. Do not start it twice.

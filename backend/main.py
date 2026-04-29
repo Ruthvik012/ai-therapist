@@ -74,7 +74,6 @@ User: {user_message}
 Therapist:
 """
 
-        # Faster Ollama call
         response = requests.post(
             "http://127.0.0.1:11434/api/generate",
             json={
@@ -82,12 +81,13 @@ Therapist:
                 "prompt": prompt,
                 "stream": False
             },
-            timeout=20
+            timeout=60
         )
 
         print("Ollama status:", response.status_code)
 
         if response.status_code != 200:
+            print("Ollama response:", response.text)
             raise Exception("Ollama failed")
 
         data = response.json()
@@ -113,4 +113,4 @@ Therapist:
 
     except Exception as e:
         print("BACKEND ERROR:", e)
-        return {"reply": "sleeping..."}
+        return {"reply": "I am having trouble connecting to the local AI model. Please check Ollama and try again."}
