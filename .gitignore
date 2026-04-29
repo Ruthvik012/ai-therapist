@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.tools/
+
+# Python environments and caches
+.venv/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets
+backend/firebase-key.json
+*.env
+.env.*
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
